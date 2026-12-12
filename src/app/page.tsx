@@ -1,28 +1,34 @@
 'use client';
 
-import Main from '@/components/bodyMain/Main';
-import SerchMenu from '@/components/head/SerchMenu';
-import CityMain from '@/components/bodyCity/CityMain';
-import MyBlock from '@/components/Change';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@/Store/store';
+import SectionSwap from '@/components/Change';
+import SerchMenu from '@/components/head/SerchMenu';
+import Main from '@/components/bodyMain/Main';
+import CityMain from '@/components/bodyCity/CityMain';
+import SectionPage from '@/components/sections/SectionPage';
+import Footer from '@/components/footer/Footer';
+
+const contentSections = ['geography', 'history', 'culture', 'guide', 'places', 'blog'];
 
 export default function Home() {
   const activeSection = useSelector(
     (state: RootState) => state.counter.activeSection,
   );
 
-  return (
-    <div>
-      <SerchMenu />
-      
-      <MyBlock id="main-block">
-        {activeSection === 'main' && <Main />}
-      </MyBlock>
+  const renderSection = () => {
+    if (activeSection === 'city') return <CityMain />;
+    if (contentSections.includes(activeSection)) {
+      return <SectionPage id={activeSection} />;
+    }
+    return <Main />;
+  };
 
-      <MyBlock id="city-block">
-        {activeSection === 'city' && <CityMain />}
-      </MyBlock>
-    </div>
+  return (
+    <>
+      <SerchMenu />
+      <SectionSwap sectionKey={activeSection}>{renderSection()}</SectionSwap>
+      <Footer />
+    </>
   );
 }

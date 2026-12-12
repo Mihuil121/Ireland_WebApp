@@ -1,7 +1,12 @@
-'use client'
-import "./globals.css";
-import { store } from "@/Store/store";
-import { Provider } from "react-redux";
+import type { Metadata } from 'next';
+import './globals.css';
+import Providers from './Providers';
+
+export const metadata: Metadata = {
+  title: 'Ireland — My Dream Destination',
+  description:
+    'A personal guide to Ireland: geography, history, culture, cities and the best places to visit.',
+};
 
 export default function RootLayout({
   children,
@@ -9,11 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" id="top">
       <body>
-        <Provider store={store}>
-          {children}
-        </Provider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

@@ -30,7 +30,7 @@ Ireland isn't just a country to me - it's a masterpiece of nature and culture, a
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/Mihull121/Ireland_WebApp.git
+git clone https://github.com/Mihuil121/Ireland_WebApp.git
 cd Ireland_WebApp
 ```
 
@@ -100,7 +100,7 @@ To learn more about Next.js and the technologies used:
 
 The easiest way to deploy this Next.js app is to use the [Vercel Platform](https://vercel.com/new):
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Mihull121/Ireland_WebApp)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Mihuil121/Ireland_WebApp)
 
 Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
@@ -117,7 +117,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 💚 Connect
 
-Created with love by [Mihull121](https://github.com/Mihull121)
+Created with love by [Mihuil121](https://github.com/Mihuil121)
 
 ---
 

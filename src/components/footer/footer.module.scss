@@ -1,0 +1,76 @@
+.footer {
+  position: relative;
+  z-index: 2;
+  background: #0f231a;
+  color: #dbe9e1;
+  padding: 2.75rem 1.5rem 1.75rem;
+}
+
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mark {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #a9c2b5;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+
+  a {
+    font-size: 0.92rem;
+    color: #dbe9e1;
+    border-bottom: 1px solid transparent;
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease;
+
+    &:hover {
+      color: #2ecc71;
+      border-color: #2ecc71;
+    }
+  }
+}
+
+.copy {
+  max-width: 1100px;
+  margin: 1.75rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(219, 233, 225, 0.15);
+  font-size: 0.82rem;
+  color: #8fa89b;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

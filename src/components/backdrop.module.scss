@@ -1,0 +1,25 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.85;
+  filter: saturate(1.05);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 247, 244, 0.62) 0%,
+    rgba(246, 247, 244, 0.72) 45%,
+    rgba(246, 247, 244, 0.9) 100%
+  );
+}

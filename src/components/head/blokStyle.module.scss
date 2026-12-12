@@ -1,56 +1,100 @@
- $menu-gap: 8rem;
-$menu-padding-vertical: 2rem;
-$menu-padding-horizontal: 0;
-$menu-bg-color:rgba(255, 255, 255, 0.1);
-$menu-bg-color-scrolled: rgba(49, 49, 49, 0.95);
-$menu-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-$menu-shadow-scrolled: 0 2px 10px rgba(0, 0, 0, 0.707);
-$menu-z-index: 1000;
-$text-color-default: #000000;
-$text-color-scrolled: #ffffff;
-$text-size: 1.5rem;
-$hover-opacity: 0.7;
-$transition-speed: 0.3s;
-$content-offset: 6rem;
+$green: #2ecc71;
+
 .articleMenu {
-display: flex;
-justify-content: center;
-align-items: center;
-gap: $menu-gap;
-padding: $menu-padding-vertical $menu-padding-horizontal;
-position: fixed;
-top: 0;
-backdrop-filter: blur(10px);
-left: 0;
-width: 100%;
-background: $menu-bg-color;
-z-index: $menu-z-index;
-box-shadow: $menu-shadow;
-transition: all $transition-speed ease;
-p {
-margin: 0;
-font-size: $text-size;
-color: $text-color-default;
-cursor: pointer;
-white-space: nowrap;
-transition: all $transition-speed ease;
-user-select: none;
-outline: none;
-&:hover {
-opacity: $hover-opacity;
- }
-&:focus {
-outline: none;
- }
- }
-&.scrolled {
-background: $menu-bg-color-scrolled;
-box-shadow: $menu-shadow-scrolled;
-p {
-color: $text-color-scrolled;
- }
- }
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.85rem, 2.2vw, 3rem);
+  padding: 1.15rem clamp(1rem, 3vw, 2.5rem);
+  background: rgba(10, 20, 15, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    padding 0.3s ease;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &.scrolled {
+    background: rgba(12, 24, 18, 0.94);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+  }
 }
-.mainContent {
-margin-top: $content-offset;
-} 
+
+.item {
+  position: relative;
+  flex: 0 0 auto;
+  padding-bottom: 0.35rem;
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font-size: clamp(0.88rem, 1.15vw, 1.2rem);
+    color: #ffffff;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.25s ease;
+    outline: none;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $green;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: $green;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+.active {
+  button {
+    font-weight: 600;
+  }
+
+  &::after {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .articleMenu {
+    justify-content: flex-start;
+    gap: 1.15rem;
+    padding: 0.9rem 1rem;
+  }
+}

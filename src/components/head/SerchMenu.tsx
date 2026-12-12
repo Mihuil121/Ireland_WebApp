@@ -1,56 +1,55 @@
-'use client'
-import { IBlockSerch, blockSerch } from "./serch";
+'use client';
 import style from './blokStyle.module.scss';
-import { Robot } from "../font/fonts";
-import { useEffect } from "react";
-import Link from "next/link";
-import { useDispatch, useSelector } from "react-redux";
-import { counterSlice, setActiveSection } from '../../Store/Counter/counterSlice';
+import { Robot } from '../font/fonts';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { setIsScrolled, setActiveSection } from '../../Store/Counter/counterSlice';
 import { RootState } from '../../Store/store';
+import { blockSerch, type IBlockSerch } from './serch';
 
 const SerchMenu: React.FC = () => {
   const dispatch = useDispatch();
   const isScrolled = useSelector((state: RootState) => state.counter.isScrolled);
+  const activeSection = useSelector((state: RootState) => state.counter.activeSection);
 
   useEffect(() => {
-    const handleScroll = () => {
-      dispatch(counterSlice.actions.setIsScrolled(window.scrollY > 50));
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => dispatch(setIsScrolled(window.scrollY > 50));
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [dispatch]);
 
   const handleClick = (blok: IBlockSerch) => {
-    if (blok.id === 3) {
-      // пункт "City" -> показываем CityMain
-      dispatch(setActiveSection('city'));
-    } else {
-      // все остальные -> показываем основной Main
-      dispatch(setActiveSection('main'));
-    }
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault();
+    dispatch(setActiveSection(blok.section));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div className={Robot.className}>
-      <article className={`${style.articleMenu} ${isScrolled ? style.scrolled : ''}`}>
-        {blockSerch.map((Blok: IBlockSerch) => (
-          <div className={style.Menu} key={Blok.id}>
-            {Blok.id !== 6 ? (
-              <p onClick={() => handleClick(Blok)} onMouseDown={handleMouseDown} tabIndex={-1}>{Blok.name}</p>
-            ) : (
-              <Link href={Blok.url || '#'}>
-                <p>{Blok.name}</p>
-              </Link>
-            )}
-          </div>
-        ))}
-      </article>
+      <nav
+        className={`${style.articleMenu} ${isScrolled ? style.scrolled : ''}`}
+        aria-label="Main menu"
+      >
+        {blockSerch.map((blok: IBlockSerch) => {
+          const isActive = activeSection === blok.section;
+          return (
+            <div
+              key={blok.name}
+              className={`${style.item} ${isActive ? style.active : ''}`}
+            >
+              <button
+                type="button"
+                onClick={() => handleClick(blok)}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {blok.name}
+              </button>
+            </div>
+          );
+        })}
+      </nav>
     </div>
   );
-}
+};
 
 export default SerchMenu;

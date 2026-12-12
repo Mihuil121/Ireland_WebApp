@@ -1,40 +1,39 @@
 export interface IBlockSerch {
-    name: string,
-    id: number,
-    url?: string
+  name: string;
+  section: string;
 }
 
 export const blockSerch: IBlockSerch[] = [
-    {
-        name: 'Geography',
-        id: 0
-    },
-    {
-        name: 'History',
-        id: 1
-    },
-    {
-        name: 'Culture',
-        id: 2
-    },
-    {
-        name: 'City',
-        id: 3
-    },
-
-    {
-        name: 'Trove Guibe',
-        id: 4
-    },
-    {
-        name: 'Best places to visit',
-        id: 5
-    },
-    {
-        name: 'Blog',
-        id: 6,
-        url: '/Blog'
-    },
-
-
-]
+  {
+    name: 'Home',
+    section: 'main',
+  },
+  {
+    name: 'Geography',
+    section: 'geography',
+  },
+  {
+    name: 'History',
+    section: 'history',
+  },
+  {
+    name: 'Culture',
+    section: 'culture',
+  },
+  {
+    name: 'City',
+    section: 'city',
+  },
+  {
+    name: 'Trove Guibe',
+    section: 'guide',
+  },
+  {
+    name: 'Best places to visit',
+    section: 'places',
+  },
+  {
+    name: 'Blog',
+    section: 'blog',
+  },
+];
